@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: citas_app
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    env_file: .env
+    environment:
+      - PORT=3000
+    ports:
+      - "${APP_HOST_PORT:-3001}:3000"
+    volumes:
+      - ./uploads:/usr/src/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: citas_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${DB_USER:-citas_user}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-citas_pass}
+      - POSTGRES_DB=${DB_NAME:-citas_db}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-5433}:5432"   # la base de datos SOLO es accesible desde tu propio PC
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # Un UNICO archivo de esquema consolidado (incluye Etapa 1 + Etapa 2
+      # completas). Esto evita el problema de "column does not exist" que
+      # pasaba antes cuando las migraciones se mounteaban por separado:
+      # ahora todo se crea de una sola vez, en orden, la primera vez que
+      # el volumen de datos esta vacio.
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-citas_user}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:

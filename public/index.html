@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ENLAZADOS — Plataforma de Citas</title>
+<meta name="description" content="ENLAZADOS: conoce personas, conversa, juega y comparte momentos en una comunidad cercana.">
+<meta name="application-name" content="ENLAZADOS">
+<meta name="theme-color" content="#7b2cbf">
+<meta property="og:title" content="ENLAZADOS">
+<meta property="og:description" content="Conoce personas, conversa y comparte experiencias en ENLAZADOS.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/logo-enlazados.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/logo-enlazados.svg">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/temporadas.css">
+<link rel="stylesheet" href="/css/enlazados.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="fondo-universo"></div>
+
+<!-- ===================== BIENVENIDA ===================== -->
+<section id="pantalla-bienvenida" class="pantalla activa">
+  <div class="tarjeta-auth centrado">
+    <img src="/logo-enlazados.svg" class="logo-app" alt="Logo ENLAZADOS">
+    <h1>ENLAZADOS</h1>
+    <p class="subtitulo">Conoce personas cerca de ti</p>
+    <button class="btn-primario" data-ir="pantalla-login">INICIAR SESIÓN</button>
+    <button type="button" class="btn-mini btn-instalar-app bienvenida-instalar" data-instalar-app hidden>📲 Instalar aplicación</button>
+    <p class="enlace-secundario">
+      ¿No tienes una cuenta?
+      <a href="#" data-ir="pantalla-registro">CREA TU CUENTA</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== LOGIN ===================== -->
+<section id="pantalla-login" class="pantalla">
+  <div class="tarjeta-auth">
+    <button class="btn-volver" data-ir="pantalla-bienvenida">←</button>
+    <h2>Iniciar sesión</h2>
+    <form id="form-login">
+      <input name="identificador" placeholder="Usuario, correo o teléfono" required>
+      <div class="campo-password">
+        <input name="password" type="password" placeholder="Contraseña" required>
+        <button type="button" class="toggle-ojo" data-target-password>👁️</button>
+      </div>
+      <button type="submit" class="btn-primario">Entrar</button>
+    </form>
+    <p id="msg-login" class="msg"></p>
+    <p class="nota-olvido">¿Olvidaste tu contraseña? Pídele al administrador que te cree una temporal.</p>
+    <p class="enlace-secundario">
+      ¿No tienes una cuenta? <a href="#" data-ir="pantalla-registro">Créala aquí</a>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== REGISTRO ===================== -->
+<section id="pantalla-registro" class="pantalla">
+  <div class="tarjeta-auth ancha">
+    <button class="btn-volver" data-ir="pantalla-bienvenida">←</button>
+    <h2>Crea tu cuenta</h2>
+    <form id="form-registro" autocomplete="off">
+      <input name="nombre" placeholder="Nombre" required>
+      <input name="fecha_nacimiento" type="date" required title="Fecha de nacimiento">
+      <select name="sexo" required>
+        <option value="">Sexo / género</option>
+        <option value="hombre">Hombre</option>
+        <option value="mujer">Mujer</option>
+        <option value="otro">Otro</option>
+      </select>
+      <input name="estatura_cm" type="number" min="120" max="230" placeholder="Estatura (cm)">
+      <input name="color_piel" placeholder="Color de piel">
+      <input name="departamento" placeholder="Departamento">
+      <input name="ciudad" placeholder="Ciudad">
+      <input name="municipio" placeholder="Municipio">
+      <input name="barrio" placeholder="Barrio / zona">
+      <input name="corregimiento" placeholder="Corregimiento (opcional)">
+      <input name="cedula" inputmode="numeric" placeholder="Cédula (opcional y privada)">
+      <textarea name="intereses" placeholder="Gustos / intereses (separados por coma)"></textarea>
+      <textarea name="descripcion" placeholder="Descripción personal"></textarea>
+      <label class="campo-foto">📷 Fotografías de galería <small>(opcional, hasta 10. Si prefieres, las subes después desde Ajustes)</small>
+        <input type="file" id="fotos-registro" accept="image/*" multiple>
+      </label>
+
+      <hr>
+      <input name="nombre_usuario" placeholder="Nombre de usuario">
+      <input name="correo" type="email" placeholder="Correo electrónico">
+      <input name="telefono" placeholder="Número telefónico">
+
+      <div class="campo-password">
+        <input name="password" type="password" placeholder="Contraseña" required minlength="8">
+        <button type="button" class="toggle-ojo" data-target-password>👁️</button>
+      </div>
+      <div class="campo-password">
+        <input name="confirmar_password" type="password" placeholder="Confirmar contraseña" required minlength="8">
+        <button type="button" class="toggle-ojo" data-target-password>👁️</button>
+      </div>
+      <p id="msg-passwords" class="msg-inline"></p>
+
+      <label class="checkbox-terminos">
+        <input type="checkbox" id="check-terminos" required>
+        He leído y acepto los <a href="#" id="link-terminos">Términos y Condiciones</a> y la <a href="#" id="link-privacidad">Política de Privacidad</a>.
+      </label>
+
+      <button type="submit" class="btn-primario">REGISTRARME</button>
+    </form>
+    <p id="msg-registro" class="msg"></p>
+  </div>
+</section>
+
+<!-- ===================== MODAL TERMINOS ===================== -->
+<div id="modal-terminos" class="modal-fondo oculto">
+  <div class="modal-caja">
+    <h2>Términos y condiciones</h2>
+    <div class="modal-scroll">
+      <p>Esta plataforma es exclusivamente para personas mayores de edad. Al registrarte, confirmas que cumples la edad mínima requerida.</p>
+      <p>Cada usuario es responsable del contenido que publica. Está prohibido: publicar contenido sexual explícito o ilegal, compartir contenido íntimo de terceros sin autorización, acosar, amenazar, estafar, suplantar identidad, usar la plataforma para actividades ilegales o de explotación, enviar contenido sexual no solicitado, y usar cuentas falsas para engañar a otros usuarios.</p>
+      <p>Los usuarios pueden bloquear y reportar a otras personas. El administrador puede moderar contenido y suspender o eliminar cuentas que incumplan estas reglas.</p>
+      <p>Las videollamadas y cualquier encuentro presencial entre usuarios son responsabilidad exclusiva de quienes participan. La plataforma no garantiza la identidad de una persona únicamente por la información de su perfil.</p>
+      <p>Nunca compartas contraseñas, información financiera u otra información sensible con desconocidos dentro de la plataforma.</p>
+      <p class="nota-legal">Este texto es una versión preliminar para la fase de desarrollo. Antes de publicar la plataforma comercialmente, estos términos deben ser revisados y adaptados por un profesional legal a la legislación aplicable.</p>
+    </div>
+    <button class="btn-primario" data-cerrar-modal="modal-terminos">Entendido</button>
+  </div>
+</div>
+
+<!-- ===================== MODAL PRIVACIDAD ===================== -->
+<div id="modal-privacidad" class="modal-fondo oculto">
+  <div class="modal-caja">
+    <h2>Política de privacidad</h2>
+    <div class="modal-scroll">
+      <p>Para prestar el servicio, recopilamos: datos de registro (nombre, fecha de nacimiento, sexo/género, correo o teléfono), ciudad y ubicación aproximada, fotografías, mensajes necesarios para el chat, información de conexión y datos técnicos usados para seguridad y prevención de fraudes.</p>
+      <p>Esta información se usa para mostrarte personas cercanas, permitir el chat y las videollamadas, moderar contenido, y mantener la plataforma segura. No mostramos públicamente tu ubicación exacta ni información privada como tu correo o teléfono a otros usuarios.</p>
+      <p>Tus fotografías y contenido pueden ser moderados cuando sea necesario. Puedes bloquear y reportar a otros usuarios en cualquier momento.</p>
+      <p>Puedes solicitar la eliminación de tu cuenta escribiendo al soporte de la plataforma; tus datos se eliminan conforme al procedimiento establecido.</p>
+      <p>Protegemos tu información con contraseñas cifradas (nunca se guardan en texto plano) y controles de acceso. Conservamos la información mientras tu cuenta esté activa, salvo que la ley exija otra cosa.</p>
+      <p class="nota-legal">Este texto es una versión preliminar para la fase de desarrollo y debe ser revisada por un profesional legal antes de publicar la plataforma comercialmente.</p>
+    </div>
+    <button class="btn-primario" data-cerrar-modal="modal-privacidad">Entendido</button>
+  </div>
+</div>
+
+<!-- ===================== MODAL EXITO REGISTRO ===================== -->
+<div id="modal-exito" class="modal-fondo oculto">
+  <div class="modal-caja centrado">
+    <div class="check-exito">✅</div>
+    <h2>¡Cuenta creada correctamente!</h2>
+    <p id="mensaje-prueba-registro">Recibiste 60 días para chatear y hacer videollamadas sin consumir monedas.</p>
+    <button class="btn-primario" id="btn-continuar-exito">CONTINUAR</button>
+  </div>
+</div>
+
+<!-- ===================== PANEL PRINCIPAL ===================== -->
+<section id="pantalla-panel" class="pantalla">
+  <div class="app-shell">
+    <aside class="barra-lateral">
+      <div class="marca-enlazados"><img src="/logo-enlazados.svg" alt="ENLAZADOS"><strong>ENLAZADOS</strong></div>
+      <div class="perfil-mini">
+        <button type="button" class="avatar-circulo avatar-editable" id="avatar-circulo" aria-label="Cambiar foto de perfil" title="Toca para poner, cambiar o eliminar tu foto">👤</button>
+        <p id="nombre-usuario-panel">—</p>
+        <small id="saldo-monedas-panel">🪙 0</small>
+        <button type="button" class="btn-mini btn-instalar-app" data-instalar-app>📲 Instalar aplicación</button>
+      </div>
+      <nav class="menu-lateral">
+        <button class="item-menu activo" data-seccion="inicio">🏠 Inicio</button>
+        <button class="item-menu" data-seccion="amigos">👥 Amigos <span id="badge-amigos" class="contador-campana"></span></button>
+        <button class="item-menu" data-seccion="conocer">🔎 Conocer</button>
+        <button class="item-menu" data-seccion="videollamada">📹 Videollamada aleatoria</button>
+        <button class="item-menu" data-seccion="chat">💬 Chat <span id="badge-chat" class="contador-campana"></span></button>
+        <button class="item-menu" data-seccion="monedas">🪙 Recargar monedas</button>
+        <button class="item-menu" data-seccion="lugares">📍 Lugares para salir</button>
+        <button class="item-menu" data-seccion="envivo">🔴 En vivo <span id="badge-envivo" class="contador-campana"></span></button>
+        <button class="item-menu" data-seccion="juegos">🎮 Juegos <span id="badge-juegos" class="contador-campana"></span></button>
+        <button class="item-menu" data-seccion="ganar">💰 Ganar dinero</button>
+        <button class="item-menu" data-seccion="informacion">ℹ️ Información</button>
+        <button class="item-menu" data-seccion="ajustes">⚙️ Ajustes</button>
+        <button class="item-menu" id="btn-campana">🔔 Notificaciones <span id="campana-contador" class="contador-campana"></span></button>
+        <button class="item-menu" id="btn-tema">🌙 Modo oscuro</button>
+        <button class="item-menu salir" id="btn-cerrar-sesion">🚪 Cerrar sesión</button>
+      </nav>
+    </aside>
+
+    <main class="contenido-principal" id="contenido-panel"></main>
+    <button class="menu-movil-toggle" id="btn-menu-movil" type="button" aria-label="Abrir menú" aria-expanded="false">☰ <span>Menú</span></button>
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/temporadas.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+body[data-temporada] { --temporada-color: #7c3aed; --temporada-acento: #f97316; }
+body[data-temporada] .barra-lateral { border-right: 3px solid var(--temporada-acento); }
+body[data-temporada] .barra-lateral::after { content: var(--temporada-decoracion); display: block; padding: 12px; text-align: center; font-size: 1.4rem; }
+body[data-temporada] .btn-primario, body[data-temporada] .item-menu.activo { background: linear-gradient(120deg,var(--temporada-color),var(--temporada-acento)); }
+body[data-temporada] .contenido-principal { position: relative; isolation: isolate; background-color: #f4f2fa; background-image: radial-gradient(ellipse at 3% 4%,color-mix(in srgb,var(--temporada-acento) 15%,transparent),transparent 27%),radial-gradient(ellipse at 95% 5%,color-mix(in srgb,var(--temporada-color) 12%,transparent),transparent 28%),radial-gradient(ellipse at 52% 54%,color-mix(in srgb,var(--temporada-acento) 6%,transparent),transparent 46%),radial-gradient(ellipse at 96% 96%,color-mix(in srgb,var(--temporada-color) 10%,transparent),transparent 30%); background-attachment: fixed; }
+body[data-temporada] .contenido-principal::before,
+body[data-temporada] .contenido-principal::after { position: absolute; z-index: 0; pointer-events: none; white-space: pre-wrap; color: var(--temporada-color); opacity: .22; line-height: 2.1; letter-spacing: .6rem; font-size: clamp(1.25rem,2.6vw,2.1rem); }
+body[data-temporada] .contenido-principal::before { content: var(--temporada-decoracion); top: 18px; right: 18px; width: 35%; text-align: right; }
+body[data-temporada] .contenido-principal::after { content: var(--temporada-decoracion); bottom: 18px; left: 18px; width: 32%; }
+body[data-temporada] .contenido-principal > * { position: relative; z-index: 1; }
+body[data-temporada="navidad"], body[data-temporada="novenas"], body[data-temporada="nochebuena"], body[data-temporada="navidad_dia"] { --temporada-color:#176044; --temporada-acento:#db394b; --temporada-decoracion:'🎄   🎁   ❄️   ⭐'; }
+body[data-temporada="halloween"] { --temporada-color:#3b1b50; --temporada-acento:#f47b20; --temporada-decoracion:'🎃   🦇   🕸️   👻'; }
+body[data-temporada="amor_amistad"], body[data-temporada="san_valentin"] { --temporada-color:#a61e5c; --temporada-acento:#f47ca8; --temporada-decoracion:'💘   🌹   💐   💖'; }
+body[data-temporada="ano_nuevo"], body[data-temporada="fin_anio"] { --temporada-color:#243b76; --temporada-acento:#f5c542; --temporada-decoracion:'🎆   ✨   🎇   🥂'; }
+body[data-temporada="reyes_magos"] { --temporada-decoracion:'👑   ⭐   🎁   ✨'; }
+body[data-temporada="carnaval_barranquilla"] { --temporada-decoracion:'🎭   🎉   🎊   💃'; }
+body[data-temporada="dia_mujer"], body[data-temporada="dia_madre"], body[data-temporada="feria_flores"] { --temporada-decoracion:'🌷   🌹   🌸   💐'; }
+body[data-temporada="dia_velitas"], body[data-temporada="todos_santos"] { --temporada-decoracion:'🕯️   ✨   🕯️   ⭐'; }
+body[data-temporada="dia_nino"] { --temporada-decoracion:'🐰   🌈   🧸   🎈'; }
+body[data-temporada="independencia_colombia"] { --temporada-decoracion:'🇨🇴   🎉   ⭐   🎊'; }
+body[data-temporada="black_friday"] { --temporada-decoracion:'🛍️   ✨   🎁   🛒'; }
